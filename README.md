@@ -100,6 +100,41 @@ docker compose exec api python -m app.seed local-admin admin
 
 The command prompts for a password and asks you to confirm it. Use a password of at least 12 characters.
 
+### Demo preview
+
+Click **Load Demo Records** to expand a sample monitoring view. The records below are illustrative preview data for the README; they are not inserted into your database.
+
+<details>
+<summary><strong>▶ Load Demo Records</strong></summary>
+
+**Dashboard preview**
+
+<img src="docs/images/demo-overview.svg" alt="CloudSentinel demo dashboard with monitoring summaries and sample projects" width="100%" />
+
+| Project | Resource | Type | Environment | Status | Example signal |
+| --- | --- | --- | --- | --- | --- |
+| Test Project A | web-api-01 | HTTP API | production | Healthy | 200 OK · 84 ms |
+| Test Project A | app-server-01 | Linux host | production | Warning | CPU usage · 92% |
+| Test Project B | postgres-main | PostgreSQL | staging | Healthy | Connection available |
+| Test Project B | worker-02 | Container | staging | Critical | Heartbeat missing |
+| Test Project C | public-site | HTTP endpoint | development | Healthy | 200 OK · 126 ms |
+
+**Incident preview**
+
+<img src="docs/images/demo-incidents.svg" alt="CloudSentinel demo incidents grouped under Test Project A, Test Project B, and Test Project C" width="100%" />
+
+These sample rows show the kind of project and monitoring information CloudSentinel is designed to present. To create real records in your local instance, sign in to the console, open **Infrastructure** or **API monitoring**, and use **Register resource**. Resource names such as `Test Project A - web-api-01` can be used there.
+
+</details>
+
+To generate actual synthetic incidents in the running app, set `DEMO_ENABLED=true` in `.env`, then restart the services:
+
+```sh
+docker compose up --build -d --wait
+```
+
+Sign in to the console and open **Demo**. Choose **Start** for a scenario to create simulated monitoring data and an incident; choose **Recover** to record recovery samples. These built-in scenarios use names such as `Demo / High CPU` and are separate from the preview rows above.
+
 ### 4. Open the console and API docs
 
 - Web console: [http://127.0.0.1:8090/](http://127.0.0.1:8090/)

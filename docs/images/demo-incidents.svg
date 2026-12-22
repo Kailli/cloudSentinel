@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="title desc">
+  <title id="title">CloudSentinel demo incident preview</title>
+  <desc id="desc">Illustrative incident list for Test Project A and Test Project B with severity, status, and sample evidence.</desc>
+  <rect width="1200" height="460" rx="22" fill="#101525"/>
+  <rect x="1" y="1" width="1198" height="458" rx="21" fill="none" stroke="#303c58" stroke-width="2"/>
+  <text x="38" y="55" fill="#f1f2ff" font-family="Arial,sans-serif" font-size="27" font-weight="700">Incident activity</text>
+  <text x="38" y="82" fill="#aebbd6" font-family="Arial,sans-serif" font-size="15">Illustrative demo records · grouped by project</text>
+  <rect x="34" y="108" width="1132" height="316" rx="13" fill="#171f33" stroke="#2c3854"/>
+  <text x="58" y="145" fill="#8996b1" font-family="Arial,sans-serif" font-size="12" font-weight="700">PROJECT / RESOURCE</text>
+  <text x="550" y="145" fill="#8996b1" font-family="Arial,sans-serif" font-size="12" font-weight="700">INCIDENT</text>
+  <text x="850" y="145" fill="#8996b1" font-family="Arial,sans-serif" font-size="12" font-weight="700">EVIDENCE</text>
+  <text x="1050" y="145" fill="#8996b1" font-family="Arial,sans-serif" font-size="12" font-weight="700">STATE</text>
+  <path d="M58 161H1140M58 226H1140M58 291H1140M58 356H1140" stroke="#2b3753"/>
+  <g font-family="Arial,sans-serif">
+    <text x="58" y="190" fill="#e8edf8" font-size="15" font-weight="700">Test Project A</text><text x="58" y="211" fill="#aebbd6" font-size="13">app-server-01 · Linux host</text>
+    <text x="550" y="190" fill="#ffc3d0" font-size="15" font-weight="700">High CPU usage</text><text x="550" y="211" fill="#aebbd6" font-size="13">Resource threshold exceeded</text>
+    <text x="850" y="190" fill="#e8edf8" font-size="14">CPU · 92%</text><text x="850" y="211" fill="#aebbd6" font-size="12">Threshold · 90%</text>
+    <rect x="1040" y="178" width="82" height="27" rx="13" fill="#432937"/><text x="1081" y="196" fill="#ffc3d0" text-anchor="middle" font-size="12" font-weight="700">OPEN</text>
+    <text x="58" y="255" fill="#e8edf8" font-size="15" font-weight="700">Test Project B</text><text x="58" y="276" fill="#aebbd6" font-size="13">worker-02 · Container</text>
+    <text x="550" y="255" fill="#ffc3d0" font-size="15" font-weight="700">Missing heartbeat</text><text x="550" y="276" fill="#aebbd6" font-size="13">No recent agent report</text>
+    <text x="850" y="255" fill="#e8edf8" font-size="14">Last seen · 184 sec</text><text x="850" y="276" fill="#aebbd6" font-size="12">Expected · 120 sec</text>
+    <rect x="1040" y="243" width="82" height="27" rx="13" fill="#312c54"/><text x="1081" y="261" fill="#d0ccff" text-anchor="middle" font-size="12" font-weight="700">OPEN</text>
+    <text x="58" y="320" fill="#e8edf8" font-size="15" font-weight="700">Test Project C</text><text x="58" y="341" fill="#aebbd6" font-size="13">public-site · HTTP endpoint</text>
+    <text x="550" y="320" fill="#8ce6c3" font-size="15" font-weight="700">HTTP check recovered</text><text x="550" y="341" fill="#aebbd6" font-size="13">Recovery samples received</text>
+    <text x="850" y="320" fill="#e8edf8" font-size="14">200 OK · 126 ms</text><text x="850" y="341" fill="#aebbd6" font-size="12">Expected · 200</text>
+    <rect x="1040" y="308" width="82" height="27" rx="13" fill="#1c3a3a"/><text x="1081" y="326" fill="#a7f4d7" text-anchor="middle" font-size="12" font-weight="700">CLOSED</text>
+  </g>
+</svg>

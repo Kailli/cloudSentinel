@@ -102,14 +102,20 @@ The command prompts for a password and asks you to confirm it. Use a password of
 
 ### Demo preview
 
-Click **Load Demo Records** to expand a sample monitoring view. The records below are illustrative preview data for the README; they are not inserted into your database.
-
-<details>
-<summary><strong>▶ Load Demo Records</strong></summary>
+The preview images are shown as soon as the README opens. They are illustrative examples and are not screenshots of live data.
 
 **Dashboard preview**
 
-<img src="docs/images/demo-overview.svg" alt="CloudSentinel demo dashboard with monitoring summaries and sample projects" width="100%" />
+![Illustrative CloudSentinel dashboard with monitoring summaries and sample projects](docs/images/demo-overview.svg)
+
+**Incident preview**
+
+![Illustrative CloudSentinel incident list grouped by sample project](docs/images/demo-incidents.svg)
+
+Click **Load Demo Records** to expand the sample project and monitoring records. These rows are illustrative and are not inserted into your database.
+
+<details>
+<summary><strong>▶ Load Demo Records</strong></summary>
 
 | Project | Resource | Type | Environment | Status | Example signal |
 | --- | --- | --- | --- | --- | --- |
@@ -118,10 +124,6 @@ Click **Load Demo Records** to expand a sample monitoring view. The records belo
 | Test Project B | postgres-main | PostgreSQL | staging | Healthy | Connection available |
 | Test Project B | worker-02 | Container | staging | Critical | Heartbeat missing |
 | Test Project C | public-site | HTTP endpoint | development | Healthy | 200 OK · 126 ms |
-
-**Incident preview**
-
-<img src="docs/images/demo-incidents.svg" alt="CloudSentinel demo incidents grouped under Test Project A, Test Project B, and Test Project C" width="100%" />
 
 These sample rows show the kind of project and monitoring information CloudSentinel is designed to present. To create real records in your local instance, sign in to the console, open **Infrastructure** or **API monitoring**, and use **Register resource**. Resource names such as `Test Project A - web-api-01` can be used there.
 

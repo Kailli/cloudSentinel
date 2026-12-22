@@ -1,0 +1,120 @@
+name: cloudsentinel
+x-backend: &backend
+  image: cloudsentinel-backend:local
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    DATABASE_URL: postgresql+psycopg://sentinel:${POSTGRES_PASSWORD}@postgres:5432/sentinel
+    JWT_SECRET: ${JWT_SECRET:?Copy .env.example to .env}
+    APPROVED_TARGETS: ${APPROVED_TARGETS?Set APPROVED_TARGETS in .env}
+    REDIS_URL: redis://redis:6379/0
+    CONSOLE_ORIGINS: ${CONSOLE_ORIGINS:-["http://127.0.0.1:8090","http://localhost:8090"]}
+    DEMO_ENABLED: ${DEMO_ENABLED:-false}
+    OLLAMA_URL: ${OLLAMA_URL:-}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_FROM: ${SMTP_FROM:-}
+    SMTP_TO: ${SMTP_TO:-}
+    SMTP_USERNAME: ${SMTP_USERNAME:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    WEBHOOK_URL: ${WEBHOOK_URL:-}
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: sentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -d sentinel"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  api:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --ws-max-size 8192"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 12
+  worker:
+    <<: *backend
+    networks: [default, simulated]
+    command: ["celery", "-A", "app.workers.tasks:queue", "worker", "--loglevel=INFO", "--concurrency=2"]
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  scheduler:
+    <<: *backend
+    command: ["celery", "-A", "app.workers.tasks:queue", "beat", "--loglevel=INFO", "--schedule=/tmp/cloudsentinel-beat"]
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  proxy:
+    image: nginx:alpine
+    ports: ["127.0.0.1:8090:8080"]
+    volumes:
+      - ./infrastructure/nginx/cloudsentinel.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./infrastructure/nginx/rate-limits.conf:/etc/nginx/conf.d/rate-limits.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+  cloudsentinel-demo:
+    image: python:3.13-slim
+    command: ["python", "/demo/server.py"]
+    volumes:
+      - ./demo/server.py:/demo/server.py:ro
+    networks: [simulated]
+    read_only: true
+    user: "65534:65534"
+  prometheus:
+    image: prom/prometheus:v3.5.1
+    profiles: [observability]
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+  grafana:
+    image: grafana/grafana:12.3.0
+    profiles: [observability]
+    ports: ["127.0.0.1:3090:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-cloudsentinel-local}
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana_data:/var/lib/grafana
+    depends_on: [prometheus]
+  ollama:
+    image: ollama/ollama:0.12.11
+    profiles: [ai]
+    volumes: [ollama_models:/root/.ollama]
+
+networks:
+  simulated:
+    internal: true
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:
+  ollama_models:
